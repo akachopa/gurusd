@@ -1,0 +1,24 @@
+{
+  "name": "GuruSD AI",
+  "short_name": "GuruSD",
+  "description": "Asisten Mengajar untuk Guru Sekolah Dasar",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1E4B8E",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

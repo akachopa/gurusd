@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: gurusd
+      POSTGRES_USER: gurusd
+      POSTGRES_PASSWORD: gurusd
+    ports:
+      - "5432:5432"
+    volumes:
+      - gurusd_pg:/var/lib/postgresql/data
+
+volumes:
+  gurusd_pg:
