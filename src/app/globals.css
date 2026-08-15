@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #1e3a5f;
+  --ink: #2c3e50;
+  --blue: #4a90e2;
+  --blue-deep: #1e4b8e;
+  --green: #3d9b6a;
+  --green-soft: #7ed321;
+  --yellow: #f5a623;
+  --orange: #f39c12;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --line: #e2e8f0;
+  --muted: #64748b;
+  --danger: #e74c3c;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(30, 75, 142, 0.08);
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-ink: var(--ink);
+  --color-blue: var(--blue);
+  --color-blue-deep: var(--blue-deep);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
+  --color-yellow: var(--yellow);
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-plus-jakarta);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-plus-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(74, 144, 226, 0.45);
+  outline-offset: 2px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.soft-grid {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(74, 144, 226, 0.12), transparent 28%),
+    radial-gradient(circle at 88% 0%, rgba(245, 166, 35, 0.12), transparent 24%),
+    radial-gradient(circle at 80% 90%, rgba(61, 155, 106, 0.08), transparent 30%);
+}
+
+.print-a4 {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 16mm;
+  background: white;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+}
