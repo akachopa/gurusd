@@ -38,7 +38,7 @@ export function TeachMode({
   return (
     <div className={projector ? "fixed inset-0 z-50 overflow-auto bg-white p-6" : "space-y-4"}>
       <div className="flex flex-wrap items-center gap-2 no-print">
-        <TeachTimer minutes={step.durationMinutes} />
+        <TeachTimer key={step.id} minutes={step.durationMinutes} />
         <Button variant="secondary" onClick={() => document.documentElement.requestFullscreen?.()}>
           Fullscreen
         </Button>

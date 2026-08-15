@@ -15,18 +15,16 @@ export function SearchBox() {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [data, setData] = useState<Result | null>(null);
+  const canSearch = q.trim().length >= 2;
 
   useEffect(() => {
-    if (q.length < 2) {
-      setData(null);
-      return;
-    }
+    if (!canSearch) return;
     const timer = setTimeout(async () => {
       const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
       if (res.ok) setData(await res.json());
     }, 250);
     return () => clearTimeout(timer);
-  }, [q]);
+  }, [q, canSearch]);
 
   return (
     <div className="relative max-w-xl">
@@ -35,6 +33,7 @@ export function SearchBox() {
         onChange={(e) => {
           setQ(e.target.value);
           setOpen(true);
+          if (e.target.value.trim().length < 2) setData(null);
         }}
         onBlur={() => setTimeout(() => setOpen(false), 200)}
         placeholder="Cari materi, kuis, worksheet, atau murid..."
